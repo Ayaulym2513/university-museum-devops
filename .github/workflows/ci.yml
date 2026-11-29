@@ -2,13 +2,19 @@ name: CI Pipeline - Museum Exhibits System
 
 on:
   push:
-    branches: [ "main", "feature/**" ]
+    branches:
+      - main
+      - "feature/**"
   pull_request:
-    branches: [ "main" ]
+    branches:
+      - main
 
 jobs:
   lint-and-test:
     runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: "."
+      DATABASE_URL: "sqlite:///:memory:"
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
