@@ -2,22 +2,25 @@ name: CI Pipeline - Museum Exhibits System
 
 on:
   push:
-    branches: [ "main", "feature/**" ]
+    branches:
+      - main
+      - "feature/**"
   pull_request:
-    branches: [ "main" ]
+    branches:
+      - main
 
 jobs:
   lint-and-test:
     runs-on: ubuntu-latest
     env:
-      PYTHONPATH: .
-      DATABASE_URL: sqlite:///:memory:
+      PYTHONPATH: "."
+      DATABASE_URL: "sqlite:///:memory:"
     steps:
       - name: Checkout code
-        uses: actions/checkout@v5
+        uses: actions/checkout@v4
 
       - name: Set up Python 3.11
-        uses: actions/setup-python@v6
+        uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
